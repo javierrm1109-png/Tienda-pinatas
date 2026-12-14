@@ -6,36 +6,71 @@
   <title>Piñatas Mayoreo y Menudeo San Marcos | Tienda Online</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-    body { background-color: #fff9f5; color: #333; }
+    body { background-color: #fff9f5; color: #333; padding-bottom: 80px; }
     
     /* Encabezado */
-    header { background: linear-gradient(135deg, #ff4e50, #f9d423); color: white; text-align: center; padding: 40px 20px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
-    header h1 { font-size: 2.3rem; margin-bottom: 10px; text-shadow: 1px 1px 3px rgba(0,0,0,0.2); }
-    header p { font-size: 1.1rem; opacity: 0.95; }
+    header { background: linear-gradient(135deg, #ff4e50, #f9d423); color: white; text-align: center; padding: 35px 20px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+    header h1 { font-size: 2.2rem; margin-bottom: 8px; text-shadow: 1px 1px 3px rgba(0,0,0,0.2); }
+    header p { font-size: 1.05rem; opacity: 0.95; }
+
+    /* Banner informativo de mayoreo */
+    .banner-mayoreo { background-color: #1d3557; color: #f1faee; text-align: center; padding: 12px 15px; font-size: 0.95rem; font-weight: 500; }
+    .banner-mayoreo span { color: #f9d423; font-weight: bold; }
 
     /* Contenedor principal */
-    .contenedor { max-width: 1100px; margin: 40px auto; padding: 0 20px; }
-    .titulo-seccion { text-align: center; color: #d62828; margin-bottom: 30px; font-size: 1.8rem; }
+    .contenedor { max-width: 1100px; margin: 35px auto; padding: 0 20px; }
+    .titulo-seccion { text-align: center; color: #d62828; margin-bottom: 25px; font-size: 1.8rem; }
 
     /* Cuadrícula de productos */
     .catalogo { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 25px; }
     .tarjeta { background: white; border-radius: 15px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.08); transition: transform 0.2s; display: flex; flex-direction: column; justify-content: space-between; }
-    .tarjeta:hover { transform: translateY(-5px); }
+    .tarjeta:hover { transform: translateY(-4px); }
     
-    /* Espacio para imagen */
-    .img-placeholder { height: 200px; background-color: #ffe8d6; display: flex; align-items: center; justify-content: center; font-size: 4rem; }
-    .tarjeta img { width: 100%; height: 200px; object-fit: cover; }
+    .img-placeholder { height: 180px; background-color: #ffe8d6; display: flex; align-items: center; justify-content: center; font-size: 4rem; }
+    .tarjeta img { width: 100%; height: 180px; object-fit: cover; }
 
-    .info { padding: 20px; text-align: center; }
-    .info h3 { color: #1d3557; margin-bottom: 8px; font-size: 1.3rem; }
-    .info p { color: #666; font-size: 0.95rem; margin-bottom: 15px; line-height: 1.4; }
-    .precio { font-size: 1.4rem; font-weight: bold; color: #e63946; margin-bottom: 15px; display: block; }
+    .info { padding: 20px; text-align: center; display: flex; flex-direction: column; flex-grow: 1; justify-content: space-between; }
+    .info h3 { color: #1d3557; margin-bottom: 8px; font-size: 1.25rem; }
+    .info p.desc { color: #666; font-size: 0.9rem; margin-bottom: 15px; line-height: 1.4; }
 
-    /* Botón de WhatsApp */
-    .btn-whatsapp { display: block; width: 100%; padding: 12px; background-color: #25D366; color: white; text-decoration: none; border-radius: 8px; font-weight: bold; font-size: 1rem; transition: background 0.2s; }
-    .btn-whatsapp:hover { background-color: #1ebe5d; }
+    /* Caja de precios Menudeo vs Mayoreo */
+    .caja-precios { background-color: #f8f9fa; border: 1px solid #e9ecef; border-radius: 10px; padding: 10px; margin-bottom: 15px; }
+    .precio-menudeo { font-size: 1.15rem; font-weight: bold; color: #333; display: block; }
+    .precio-mayoreo { font-size: 0.95rem; font-weight: bold; color: #2a9d8f; display: block; margin-top: 4px; }
 
-    /* Pie de página */
+    /* Botones */
+    .btn-agregar { display: block; width: 100%; padding: 12px; background-color: #e63946; color: white; border: none; border-radius: 8px; font-weight: bold; font-size: 1rem; cursor: pointer; transition: background 0.2s; }
+    .btn-agregar:hover { background-color: #c1121f; }
+    .btn-cotizar { display: block; width: 100%; padding: 12px; background-color: #25D366; color: white; text-decoration: none; border-radius: 8px; font-weight: bold; font-size: 1rem; transition: background 0.2s; }
+    .btn-cotizar:hover { background-color: #1ebe5d; }
+
+    /* Botón flotante del carrito */
+    .btn-carrito-flotante { position: fixed; bottom: 20px; right: 20px; background-color: #1d3557; color: white; border: none; border-radius: 50px; padding: 15px 25px; font-size: 1.05rem; font-weight: bold; box-shadow: 0 5px 20px rgba(0,0,0,0.3); cursor: pointer; display: flex; align-items: center; gap: 10px; z-index: 1000; transition: transform 0.2s; }
+    .btn-carrito-flotante:hover { transform: scale(1.05); }
+    .contador-badge { background-color: #f9d423; color: #1d3557; border-radius: 50%; padding: 2px 8px; font-size: 0.9rem; font-weight: bold; }
+
+    /* Modal / Panel del Carrito */
+    .modal-fondo { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 2000; justify-content: center; align-items: center; padding: 15px; }
+    .modal-contenido { background: white; width: 100%; max-width: 500px; border-radius: 15px; padding: 25px; max-height: 85vh; overflow-y: auto; box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #eee; padding-bottom: 12px; margin-bottom: 15px; }
+    .modal-header h2 { color: #1d3557; font-size: 1.4rem; }
+    .btn-cerrar { background: none; border: none; font-size: 1.5rem; cursor: pointer; color: #666; }
+
+    .item-carrito { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #f1f1f1; padding: 12px 0; gap: 10px; }
+    .item-info { flex-grow: 1; }
+    .item-info h4 { font-size: 1rem; color: #333; margin-bottom: 3px; }
+    .etiqueta-mayoreo { background-color: #d8f3dc; color: #1b4332; font-size: 0.75rem; font-weight: bold; padding: 2px 6px; border-radius: 4px; display: inline-block; }
+    .etiqueta-menudeo { background-color: #f1f3f5; color: #495057; font-size: 0.75rem; padding: 2px 6px; border-radius: 4px; display: inline-block; }
+
+    .controles-cantidad { display: flex; align-items: center; gap: 8px; }
+    .btn-cant { width: 28px; height: 28px; border-radius: 50%; border: 1px solid #ccc; background: white; font-weight: bold; cursor: pointer; }
+    .btn-cant:hover { background: #f1f1f1; }
+
+    .resumen-total { margin-top: 20px; padding-top: 15px; border-top: 2px solid #eee; text-align: right; }
+    .total-texto { font-size: 1.3rem; font-weight: bold; color: #1d3557; margin-bottom: 15px; }
+    .btn-enviar-wa { display: block; width: 100%; padding: 14px; background-color: #25D366; color: white; border: none; border-radius: 8px; font-weight: bold; font-size: 1.05rem; cursor: pointer; text-align: center; }
+    .btn-enviar-wa:hover { background-color: #1ebe5d; }
+
     footer { background-color: #1d3557; color: white; text-align: center; padding: 25px 15px; margin-top: 60px; font-size: 0.9rem; }
   </style>
 </head>
@@ -46,6 +81,10 @@
     <p>Hechas a mano con tradición y color para todas tus fiestas</p>
   </header>
 
+  <div class="banner-mayoreo">
+    🔥 <span>¡PRECIO DE MAYOREO AUTOMÁTICO!</span> Agrega 6 o más piezas del mismo modelo y el carrito aplica descuento directo.
+  </div>
+
   <main class="contenedor">
     <h2 class="titulo-seccion">Nuestro Catálogo</h2>
 
@@ -55,10 +94,17 @@
       <div class="tarjeta">
         <div class="img-placeholder">🌟</div>
         <div class="info">
-          <h3>Piñata Tradicional 5 Picos</h3>
-          <p>Elaborada con papel crepé metálico y estructura reforzada. Ideal para posadas y fiestas.</p>
-          <span class="precio">$100 MXN</span>
-          <a class="btn-whatsapp" href="https://wa.me" target="_blank">Pedir por WhatsApp</a>
+          <div>
+            <h3>Piñata Tradicional 5 Picos</h3>
+            <p class="desc">Elaborada con papel crepé metálico y estructura reforzada.</p>
+          </div>
+          <div>
+            <div class="caja-precios">
+              <span class="precio-menudeo">Menudeo: $100 MXN</span>
+              <span class="precio-mayoreo">Mayoreo (6+ pzas): $80 MXN c/u</span>
+            </div>
+            <button class="btn-agregar" onclick="agregarAlCarrito('Piñata Tradicional 5 Picos', 100, 80, 6)">+ Agregar al carrito</button>
+          </div>
         </div>
       </div>
 
@@ -66,10 +112,17 @@
       <div class="tarjeta">
         <div class="img-placeholder">🦄</div>
         <div class="info">
-          <h3>Piñata de Personaje</h3>
-          <p>Diseños infantiles y temáticos hechos sobre pedido con gran detalle y resistencia.</p>
-          <span class="precio">$400 MXN</span>
-          <a class="btn-whatsapp" href="https://wa.me/5215619125583" target="_blank">Pedir por WhatsApp</a>
+          <div>
+            <h3>Piñata de Personaje</h3>
+            <p class="desc">Diseños infantiles y temáticos hechos sobre pedido con gran detalle.</p>
+          </div>
+          <div>
+            <div class="caja-precios">
+              <span class="precio-menudeo">Menudeo: $400 MXN</span>
+              <span class="precio-mayoreo">Mayoreo (6+ pzas): $340 MXN c/u</span>
+            </div>
+            <button class="btn-agregar" onclick="agregarAlCarrito('Piñata de Personaje', 400, 340, 6)">+ Agregar al carrito</button>
+          </div>
         </div>
       </div>
 
@@ -77,10 +130,17 @@
       <div class="tarjeta">
         <div class="img-placeholder">🎄</div>
         <div class="info">
-          <h3>Piñata de 7 Picos</h3>
-          <p>Ideal para posadas navideñas y celebraciones tradicionales.</p>
-          <span class="precio">$200 MXN</span>
-          <a class="btn-whatsapp" href="https://wa.me/5215619125583" target="_blank">Pedir por WhatsApp</a>
+          <div>
+            <h3>Piñata de 7 Picos</h3>
+            <p class="desc">Ideal para posadas navideñas y celebraciones tradicionales.</p>
+          </div>
+          <div>
+            <div class="caja-precios">
+              <span class="precio-menudeo">Menudeo: $200 MXN</span>
+              <span class="precio-mayoreo">Mayoreo (6+ pzas): $165 MXN c/u</span>
+            </div>
+            <button class="btn-agregar" onclick="agregarAlCarrito('Piñata de 7 Picos', 200, 165, 6)">+ Agregar al carrito</button>
+          </div>
         </div>
       </div>
 
@@ -88,10 +148,17 @@
       <div class="tarjeta">
         <div class="img-placeholder">🚗</div>
         <div class="info">
-          <h3>Piñatas Minis</h3>
-          <p>Decorativas para autos, escritorios u oficinas.</p>
-          <span class="precio">$50 MXN</span>
-          <a class="btn-whatsapp" href="https://wa.me/5215619125583" target="_blank">Pedir por WhatsApp</a>
+          <div>
+            <h3>Piñatas Minis</h3>
+            <p class="desc">Decorativas para autos, escritorios u oficinas.</p>
+          </div>
+          <div>
+            <div class="caja-precios">
+              <span class="precio-menudeo">Menudeo: $50 MXN</span>
+              <span class="precio-mayoreo">Mayoreo (10+ pzas): $38 MXN c/u</span>
+            </div>
+            <button class="btn-agregar" onclick="agregarAlCarrito('Piñatas Minis', 50, 38, 10)">+ Agregar al carrito</button>
+          </div>
         </div>
       </div>
 
@@ -99,19 +166,22 @@
       <div class="tarjeta">
         <div class="img-placeholder">🎨</div>
         <div class="info">
-          <h3>Diseño 100% Personalizado</h3>
-          <p>¿Tienes una idea especial? Mándanos tu imagen y la fabricamos a tu medida.</p>
-          <span class="precio">Cotizar</span>
-          <a class="btn-whatsapp" href="https://wa.me/5215619125583" target="_blank">Cotizar por WhatsApp</a>
+          <div>
+            <h3>Diseño 100% Personalizado</h3>
+            <p class="desc">¿Tienes una idea especial? Mándanos tu imagen y la fabricamos a tu medida.</p>
+          </div>
+          <div>
+            <div class="caja-precios">
+              <span class="precio-menudeo">Precio según diseño</span>
+              <span class="precio-mayoreo">Cotización especial por volumen</span>
+            </div>
+            <button class="btn-cotizar" onclick="cotizarPersonalizada()">Cotizar por WhatsApp</button>
+          </div>
         </div>
       </div>
 
     </div>
   </main>
 
-  <footer>
-    <p>© 2026 Piñatas Mayoreo y Menudeo San Marcos | Ventas por mayoreo y menudeo</p>
-  </footer>
-
-</body>
-</html>
+  <!-- Botón Flotante del Carrito -->
+  <button class="btn-carrito-flotante" onclick="abrirCarrito()">
