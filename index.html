@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Piñatas Mayoreo y Menudeo San Marcos | Tienda Online</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { background-color: #fff9f5; color: #333; }
+    
+    /* Encabezado */
+    header { background: linear-gradient(135deg, #ff4e50, #f9d423); color: white; text-align: center; padding: 40px 20px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+    header h1 { font-size: 2.3rem; margin-bottom: 10px; text-shadow: 1px 1px 3px rgba(0,0,0,0.2); }
+    header p { font-size: 1.1rem; opacity: 0.95; }
+
+    /* Contenedor principal */
+    .contenedor { max-width: 1100px; margin: 40px auto; padding: 0 20px; }
+    .titulo-seccion { text-align: center; color: #d62828; margin-bottom: 30px; font-size: 1.8rem; }
+
+    /* Cuadrícula de productos */
+    .catalogo { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 25px; }
+    .tarjeta { background: white; border-radius: 15px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.08); transition: transform 0.2s; display: flex; flex-direction: column; justify-content: space-between; }
+    .tarjeta:hover { transform: translateY(-5px); }
+    
+    /* Espacio para imagen */
+    .img-placeholder { height: 200px; background-color: #ffe8d6; display: flex; align-items: center; justify-content: center; font-size: 4rem; }
+    .tarjeta img { width: 100%; height: 200px; object-fit: cover; }
+
+    .info { padding: 20px; text-align: center; }
+    .info h3 { color: #1d3557; margin-bottom: 8px; font-size: 1.3rem; }
+    .info p { color: #666; font-size: 0.95rem; margin-bottom: 15px; line-height: 1.4; }
+    .precio { font-size: 1.4rem; font-weight: bold; color: #e63946; margin-bottom: 15px; display: block; }
+
+    /* Botón de WhatsApp */
+    .btn-whatsapp { display: block; width: 100%; padding: 12px; background-color: #25D366; color: white; text-decoration: none; border-radius: 8px; font-weight: bold; font-size: 1rem; transition: background 0.2s; }
+    .btn-whatsapp:hover { background-color: #1ebe5d; }
+
+    /* Pie de página */
+    footer { background-color: #1d3557; color: white; text-align: center; padding: 25px 15px; margin-top: 60px; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>🎉 Piñatas Mayoreo y Menudeo San Marcos 🎉</h1>
+    <p>Hechas a mano con tradición y color para todas tus fiestas</p>
+  </header>
+
+  <main class="contenedor">
+    <h2 class="titulo-seccion">Nuestro Catálogo</h2>
+
+    <div class="catalogo">
+      
+      <!-- Producto 1 -->
+      <div class="tarjeta">
+        <div class="img-placeholder">🌟</div>
+        <div class="info">
+          <h3>Piñata Tradicional 5 Picos</h3>
+          <p>Elaborada con papel crepé metálico y estructura reforzada. Ideal para posadas y fiestas.</p>
+          <span class="precio">$100 MXN</span>
+          <a class="btn-whatsapp" href="https://wa.me" target="_blank">Pedir por WhatsApp</a>
+        </div>
+      </div>
+
+      <!-- Producto 2 -->
+      <div class="tarjeta">
+        <div class="img-placeholder">🦄</div>
+        <div class="info">
+          <h3>Piñata de Personaje</h3>
+          <p>Diseños infantiles y temáticos hechos sobre pedido con gran detalle y resistencia.</p>
+          <span class="precio">$400 MXN</span>
+          <a class="btn-whatsapp" href="https://wa.me/5215619125583" target="_blank">Pedir por WhatsApp</a>
+        </div>
+      </div>
+
+      <!-- Producto 3 -->
+      <div class="tarjeta">
+        <div class="img-placeholder">🎄</div>
+        <div class="info">
+          <h3>Piñata de 7 Picos</h3>
+          <p>Ideal para posadas navideñas y celebraciones tradicionales.</p>
+          <span class="precio">$200 MXN</span>
+          <a class="btn-whatsapp" href="https://wa.me/5215619125583" target="_blank">Pedir por WhatsApp</a>
+        </div>
+      </div>
+
+      <!-- Producto 4 -->
+      <div class="tarjeta">
+        <div class="img-placeholder">🚗</div>
+        <div class="info">
+          <h3>Piñatas Minis</h3>
+          <p>Decorativas para autos, escritorios u oficinas.</p>
+          <span class="precio">$50 MXN</span>
+          <a class="btn-whatsapp" href="https://wa.me/5215619125583" target="_blank">Pedir por WhatsApp</a>
+        </div>
+      </div>
+
+      <!-- Producto 5 -->
+      <div class="tarjeta">
+        <div class="img-placeholder">🎨</div>
+        <div class="info">
+          <h3>Diseño 100% Personalizado</h3>
+          <p>¿Tienes una idea especial? Mándanos tu imagen y la fabricamos a tu medida.</p>
+          <span class="precio">Cotizar</span>
+          <a class="btn-whatsapp" href="https://wa.me/5215619125583" target="_blank">Cotizar por WhatsApp</a>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2026 Piñatas Mayoreo y Menudeo San Marcos | Ventas por mayoreo y menudeo</p>
+  </footer>
+
+</body>
+</html>
